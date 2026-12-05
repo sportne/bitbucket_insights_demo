@@ -7,7 +7,7 @@ The insights report includes:
 - One number field (e.g. a score or count)
 - One annotation with fields such as a message, a line number, and a severity
 
-> **Note:** Adjust the Bitbucket server URL, credentials, project key, repository slug, commit ID, and report key to match your environment.
+> **Note:** Configure the target and credentials using the environment variables in Usage.
 
 ---
 
@@ -107,7 +107,10 @@ Before running the demo, activate the virtual environment:
 
 ## Usage
 
-Once your environment is set up and activated, run the demo script:
+Set `BITBUCKET_URL`, `BITBUCKET_USERNAME`, `BITBUCKET_PASSWORD`, `BITBUCKET_PROJECT`,
+`BITBUCKET_REPOSITORY`, and `BITBUCKET_COMMIT` in your shell. Use the full SHA of
+a commit in the target repository. The demo writes a report with the key
+`demo-report` and attaches an annotation. Run it with the virtual environment active:
 
 ```bash
 python demo.py
@@ -115,7 +118,7 @@ python demo.py
 
 The demo script will:
 1. Create a Code Insights report with a specified report key and title.
-2. Post report data that includes a string field (`"This is a demo string"`) and a number field (`42`).
+2. Post the report details and a coverage metric of 85 percent.
 3. Add an annotation (with a message, a line number, and a severity level) to the report.
 4. Log all HTTP request details—including a generated curl command—for debugging purposes.
 
@@ -167,7 +170,7 @@ This configuration is essential for seeing the curl command representations of H
   If you do not see the curl debug commands, verify that the logging level is set to DEBUG and that no other logger configuration overrides your settings.
 
 - **Authentication Errors:**  
-  Make sure your Bitbucket credentials (username, password, or token) and URL are correct. Adjust these values in `demo.py`.
+  Make sure your Bitbucket credentials (username, password, or token) and URL are correct. Check the environment variables in Usage.
 
 - **Virtual Environment Issues:**  
   If the setup script reports that the virtual environment already exists, try removing the `venv` directory and re-running `setup.sh`.
