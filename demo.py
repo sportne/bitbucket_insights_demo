@@ -1,4 +1,5 @@
 import logging
+import os
 from atlassian import Bitbucket
 
 # Configure logging to show DEBUG messages (including the curl command debug output)
@@ -8,13 +9,12 @@ logging.basicConfig(
 
 
 def demo_post_insights_report():
-    # Replace these demo values with your actual Bitbucket instance details.
-    url = "http://localhost:7990"  # Your Bitbucket server URL
-    username = "admin"
-    password = "admin"
-    project_key = "PROJ"
-    repository_slug = "repo"
-    commit_id = "123456789abcdef"  # Dummy commit ID
+    url = os.environ["BITBUCKET_URL"]
+    username = os.environ["BITBUCKET_USERNAME"]
+    password = os.environ["BITBUCKET_PASSWORD"]
+    project_key = os.environ["BITBUCKET_PROJECT"]
+    repository_slug = os.environ["BITBUCKET_REPOSITORY"]
+    commit_id = os.environ["BITBUCKET_COMMIT"]
     report_key = "demo-report"
     report_title = "Demo Insights Report"
 
@@ -37,16 +37,15 @@ def demo_post_insights_report():
 
     # Create a code insights report.
     logging.info("Creating code insights report...")
-    if False:
-        report = bb.create_code_insights_report(
-            project_key=project_key,
-            repository_slug=repository_slug,
-            commit_id=commit_id,
-            report_key=report_key,
-            report_title=report_title,
-            **report_params,
-        )
-        print("Created report:", report)
+    report = bb.create_code_insights_report(
+        project_key=project_key,
+        repository_slug=repository_slug,
+        commit_id=commit_id,
+        report_key=report_key,
+        report_title=report_title,
+        **report_params,
+    )
+    print("Created report:", report)
 
     # Prepare an annotation.
     annotations = [
